@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIコーディングツール 最新機能まとめ 2026</title>
+  <style>
+    :root {
+      --claude-color: #D97757;
+      --codex-color: #10a37f;
+      --antigravity-color: #4285f4;
+      --bg: #0f0f13;
+      --bg-card: #1a1a22;
+      --bg-card2: #22222e;
+      --text: #e8e8f0;
+      --text-muted: #888899;
+      --border: #2e2e3e;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ヘッダー */
+    header {
+      text-align: center;
+      padding: 72px 24px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 20% 50%, rgba(217,119,87,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 50%, rgba(66,133,244,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 50% 0%, rgba(16,163,127,.10) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 4px 16px;
+      font-size: .78rem;
+      color: var(--text-muted);
+      letter-spacing: .08em;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff 30%, #aaa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin: 0 auto 40px;
+    }
+
+    /* ナビゲーション */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 0 24px 64px;
+    }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 99px;
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      transition: all .2s;
+    }
+
+    nav a:hover { color: var(--text); border-color: #555; }
+    nav a.claude { border-color: var(--claude-color); color: var(--claude-color); }
+    nav a.codex  { border-color: var(--codex-color);  color: var(--codex-color);  }
+    nav a.anti   { border-color: var(--antigravity-color); color: var(--antigravity-color); }
+
+    /* メインレイアウト */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ツールセクション */
+    .tool-section {
+      margin-bottom: 64px;
+      scroll-margin-top: 24px;
+    }
+
+    .tool-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tool-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .tool-logo.claude { background: linear-gradient(135deg, #2a1a14, #5c2d18); border: 1px solid var(--claude-color); }
+    .tool-logo.codex  { background: linear-gradient(135deg, #0a2a20, #0d4a38); border: 1px solid var(--codex-color); }
+    .tool-logo.anti   { background: linear-gradient(135deg, #0d1a38, #1a3580); border: 1px solid var(--antigravity-color); }
+
+    .tool-title h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+
+    .tool-title .meta {
+      font-size: .82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .version-badge {
+      margin-left: auto;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .version-badge.claude { background: rgba(217,119,87,.15); color: var(--claude-color); border: 1px solid rgba(217,119,87,.3); }
+    .version-badge.codex  { background: rgba(16,163,127,.15); color: var(--codex-color);  border: 1px solid rgba(16,163,127,.3); }
+    .version-badge.anti   { background: rgba(66,133,244,.15); color: var(--antigravity-color); border: 1px solid rgba(66,133,244,.3); }
+
+    /* 機能グリッド */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .feature-card.claude:hover { border-color: rgba(217,119,87,.5); }
+    .feature-card.codex:hover  { border-color: rgba(16,163,127,.5); }
+    .feature-card.anti:hover   { border-color: rgba(66,133,244,.5); }
+
+    .feature-icon {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-title {
+      font-size: .95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .feature-desc {
+      font-size: .84rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* NEW バッジ */
+    .new-tag {
+      display: inline-block;
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      padding: 1px 7px;
+      border-radius: 99px;
+      margin-left: 6px;
+      vertical-align: middle;
+      position: relative;
+      top: -1px;
+    }
+
+    .new-tag.claude { background: var(--claude-color); color: #fff; }
+    .new-tag.codex  { background: var(--codex-color);  color: #fff; }
+    .new-tag.anti   { background: var(--antigravity-color); color: #fff; }
+
+    /* 比較テーブル */
+    .comparison {
+      margin-bottom: 64px;
+    }
+
+    .section-heading {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-heading::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+    }
+
+    thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 700;
+      border-bottom: 2px solid var(--border);
+      color: var(--text-muted);
+      font-size: .8rem;
+      letter-spacing: .04em;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background .15s;
+    }
+
+    tbody tr:hover { background: rgba(255,255,255,.03); }
+
+    td {
+      padding: 13px 16px;
+      color: var(--text);
+    }
+
+    td:first-child {
+      font-weight: 600;
+      color: var(--text-muted);
+      width: 180px;
+    }
+
+    .check { color: #4ade80; font-size: 1rem; }
+    .cross { color: #f87171; font-size: 1rem; }
+    .partial { color: #fbbf24; font-size: .85rem; }
+
+    /* フッター */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: .82rem;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: underline;
+    }
+
+    footer .sources {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 16px;
+    }
+
+    @media (max-width: 600px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .tool-header { flex-wrap: wrap; }
+      .version-badge { margin-left: 0; }
+      table { font-size: .78rem; }
+      td:first-child { width: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">2026年3月更新</div>
+  <h1>AIコーディングツール<br>最新機能まとめ</h1>
+  <p class="subtitle">Claude Code・OpenAI Codex・Google Antigravity の最新アップデートを日本語で解説</p>
+</header>
+
+<nav>
+  <a href="#claude-code" class="claude">🟠 Claude Code</a>
+  <a href="#codex" class="codex">🟢 OpenAI Codex</a>
+  <a href="#antigravity" class="anti">🔵 Google Antigravity</a>
+  <a href="#comparison">⚖️ 機能比較</a>
+</nav>
+
+<main>
+
+  <!-- Claude Code -->
+  <section class="tool-section" id="claude-code">
+    <div class="tool-header">
+      <div class="tool-logo claude">🟠</div>
+      <div class="tool-title">
+        <h2>Claude Code</h2>
+        <div class="meta">Anthropic &nbsp;·&nbsp; AIコーディングCLI / IDE拡張</div>
+      </div>
+      <div class="version-badge claude">v2.1.74</div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card claude">
+        <div class="feature-icon">🧠</div>
+        <div class="feature-title">自動メモリ記録・想起 <span class="new-tag claude">NEW</span></div>
+        <div class="feature-desc">作業中に重要な情報を自動で記録し、次回以降のセッションでも文脈を維持。カスタムディレクトリへの保存先設定も可能（<code>autoMemoryDirectory</code>）。</div>
+      </div>
+
+      <div class="feature-card claude">
+        <div class="feature-icon">👥</div>
+        <div class="feature-title">マルチエージェント協調 <span class="new-tag claude">NEW</span></div>
+        <div class="feature-desc">複数のエージェントが協力して複雑なタスクを処理する「エージェントチーム」機能をリサーチプレビューとして公開。環境変数 <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</code> で有効化。</div>
+      </div>
+
+      <div class="feature-card claude">
+        <div class="feature-icon">🔁</div>
+        <div class="feature-title">/loop コマンド & Cronスケジューリング <span class="new-tag claude">NEW</span></div>
+        <div class="feature-desc">プロンプトや任意のスラッシュコマンドを定期的に繰り返し実行。例：<code>/loop 5m デプロイを確認</code> でデプロイを5分ごとにモニタリング。</div>
+      </div>
+
+      <div class="feature-card claude">
+        <div class="feature-icon">💬</div>
+        <div class="feature-title">部分的な会話サマリー</div>
+        <div class="feature-desc">メッセージセレクターから「ここからサマリー」を選択し、長い会話の途中から要約を生成。コンテキスト節約と参照のしやすさを両立。</div>
+      </div>
+
+      <div class="feature-card claude">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">/context コマンド改善</div>
+        <div class="feature-desc">コンテキスト消費の多いツールやメモリの肥大化を検出し、具体的な最適化提案をアクション付きで表示。</div>
+      </div>
+
+      <div class="feature-card claude">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">Claude Code Security</div>
+        <div class="feature-desc">コードベースを自動でスキャンし、セキュリティ脆弱性を特定するレビュー機能。コマンドインジェクションの脆弱性修正も含む最新アップデートを実施。</div>
+      </div>
+
+      <div class="feature-card claude">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Claude Opus 4.6 対応</div>
+        <div class="feature-desc">最新モデル Claude Opus 4.6 が利用可能に。128K出力トークン、1Mトークンコンテキスト（ベータ）対応。アダプティブシンキングで複雑な推論も自動調整。</div>
+      </div>
+
+      <div class="feature-card claude">
+        <div class="feature-icon">🖥️</div>
+        <div class="feature-title">Claude Cowork（GUIツール）</div>
+        <div class="feature-desc">非エンジニア向けにグラフィカルUIを提供する「Cowork」がリサーチプレビューとして公開。技術者でなくてもエージェントの力を活用可能。</div>
+      </div>
+
+      <div class="feature-card claude">
+        <div class="feature-icon">📦</div>
+        <div class="feature-title">HTTPフック & 改善されたスキル管理</div>
+        <div class="feature-desc">外部URLへJSON POSTを送信するHTTPフックに対応。<code>--add-dir</code> で追加したディレクトリ内の <code>.claude/skills/</code> も自動ロード。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OpenAI Codex -->
+  <section class="tool-section" id="codex">
+    <div class="tool-header">
+      <div class="tool-logo codex">🟢</div>
+      <div class="tool-title">
+        <h2>OpenAI Codex</h2>
+        <div class="meta">OpenAI &nbsp;·&nbsp; エージェント型コーディングCLI</div>
+      </div>
+      <div class="version-badge codex">GPT-5.3-Codex</div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card codex">
+        <div class="feature-icon">🚀</div>
+        <div class="feature-title">GPT-5.3-Codex <span class="new-tag codex">NEW</span></div>
+        <div class="feature-desc">最新のエージェント型コーディングモデル。GPT-5.2-Codexに比べ25%高速化。コードを書くだけでなく、コンピュータを操作してエンドツーエンドで業務を完遂する能力を獲得。</div>
+      </div>
+
+      <div class="feature-card codex">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">GPT-5.3-Codex-Spark <span class="new-tag codex">NEW</span></div>
+        <div class="feature-desc">リアルタイムコーディング専用の小型モデル。専用超低遅延ハードウェアで毎秒1,000トークン以上を生成。応答が体感的に「即座」に感じられる速度を実現。</div>
+      </div>
+
+      <div class="feature-card codex">
+        <div class="feature-icon">🎤</div>
+        <div class="feature-title">音声入力（プッシュトーク） <span class="new-tag codex">NEW</span></div>
+        <div class="feature-desc">スペースバーを長押しすると音声録音が開始し、離すと自動で文字起こしされてプロンプトとして送信。TUIから手を離さずに指示出し可能。</div>
+      </div>
+
+      <div class="feature-card codex">
+        <div class="feature-icon">📋</div>
+        <div class="feature-title">CSVベースのマルチエージェント展開 <span class="new-tag codex">NEW</span></div>
+        <div class="feature-desc"><code>spawn_agents_on_csv</code> でCSVファイルから作業を複数エージェントに並列展開。進捗・ETA表示も内蔵しており、大規模なバッチ処理に最適。</div>
+      </div>
+
+      <div class="feature-card codex">
+        <div class="feature-icon">🎨</div>
+        <div class="feature-title">シンタックスハイライト & テーマ選択</div>
+        <div class="feature-desc">TUIがコードブロックとdiffをシンタックスハイライト表示。<code>/theme</code> コマンドでライブプレビュー付きのテーマ選択が可能。ライト/ダークターミナルにも最適化。</div>
+      </div>
+
+      <div class="feature-card codex">
+        <div class="feature-icon">🖥️</div>
+        <div class="feature-title">Windowsネイティブ対応</div>
+        <div class="feature-desc">PowerShellとWindowsサンドボックスを使ってネイティブで動作。WSLへの移行や独自サンドボックスの無効化なしにWindowsで利用可能に。</div>
+      </div>
+
+      <div class="feature-card codex">
+        <div class="feature-icon">💻</div>
+        <div class="feature-title">専用チップによる高速処理</div>
+        <div class="feature-desc">OpenAI独自のカスタムチップを搭載した新バージョンを発表。モデル推論速度が大幅に向上し、エージェントによる長時間タスクでもコストを抑えて運用可能に。</div>
+      </div>
+
+      <div class="feature-card codex">
+        <div class="feature-icon">🔬</div>
+        <div class="feature-title">実験的コードモード</div>
+        <div class="feature-desc">より孤立したコーディングワークフロー向けの実験的モードを追加。集中したコーディングセッションで余分な干渉を排除し、精度を向上。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Antigravity -->
+  <section class="tool-section" id="antigravity">
+    <div class="tool-header">
+      <div class="tool-logo anti">🔵</div>
+      <div class="tool-title">
+        <h2>Google Antigravity</h2>
+        <div class="meta">Google &nbsp;·&nbsp; エージェントファーストIDE</div>
+      </div>
+      <div class="version-badge anti">Public Preview</div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card anti">
+        <div class="feature-icon">🕹️</div>
+        <div class="feature-title">エージェントマネージャー（Mission Control） <span class="new-tag anti">NEW</span></div>
+        <div class="feature-desc">複数のAIエージェントを異なるワークスペースで非同期に稼働・監視するための専用インターフェース。5つのバグに5つのエージェントを同時に割り当てるような並列開発が可能。</div>
+      </div>
+
+      <div class="feature-card anti">
+        <div class="feature-icon">📦</div>
+        <div class="feature-title">アーティファクト & 検証システム <span class="new-tag anti">NEW</span></div>
+        <div class="feature-desc">エージェントがタスクリスト・実装計画・スクリーンショット・ブラウザ録画などの「アーティファクト」を生成。ロジックをひと目で確認でき、エージェントの作業を透過的に把握可能。</div>
+      </div>
+
+      <div class="feature-card anti">
+        <div class="feature-icon">💬</div>
+        <div class="feature-title">インタラクティブフィードバック（コメント機能）</div>
+        <div class="feature-desc">Googleドキュメントのようなコメントをアーティファクト上に直接書き込み可能。AIがフィードバックを即座に反映し、タスクを最初からやり直す必要がない。</div>
+      </div>
+
+      <div class="feature-card anti">
+        <div class="feature-icon">🤖</div>
+        <div class="feature-title">マルチモデル対応</div>
+        <div class="feature-desc">Gemini 3 Pro（Google最新）、Claude Sonnet 4.5（Anthropic）、GPT-OSS（OpenAIオープンソースモデル）の3モデルをサポート。タスクに応じて最適なモデルを選択可能。</div>
+      </div>
+
+      <div class="feature-card anti">
+        <div class="feature-icon">🧠</div>
+        <div class="feature-title">2Mトークンコンテキスト（近日公開）</div>
+        <div class="feature-desc">2026年Q1に2Mトークンのコンテキストウィンドウと、UI/UXフィードバック向けのネイティブ動画理解機能が追加予定。大規模コードベースへの対応を強化。</div>
+      </div>
+
+      <div class="feature-card anti">
+        <div class="feature-icon">🆓</div>
+        <div class="feature-title">個人向け無料提供</div>
+        <div class="feature-desc">個人利用は現在パブリックプレビューとして無償提供中。エージェントファーストのIDEを誰でも試せる。Google AI Studioとのネイティブ統合でシームレスな開発体験を実現。</div>
+      </div>
+
+      <div class="feature-card anti">
+        <div class="feature-icon">🌐</div>
+        <div class="feature-title">エディタ・ターミナル・ブラウザ統合</div>
+        <div class="feature-desc">エージェントがエディタ・ターミナル・ブラウザをまたいで自律的に計画・実行・検証。従来のIDEとは異なる、タスク指向の高レベル開発体験を提供。</div>
+      </div>
+
+      <div class="feature-card anti">
+        <div class="feature-icon">🔌</div>
+        <div class="feature-title">Antigravity Codes エコシステム</div>
+        <div class="feature-desc">1,500以上のMCPサーバー、AIルール、ワークフローを集めたコミュニティエコシステム（antigravity.codes）が拡大中。CursorやWindsurfのワークフローとも互換性を持つ。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 比較テーブル -->
+  <section class="comparison" id="comparison">
+    <h2 class="section-heading">⚖️ 機能比較</h2>
+    <div style="overflow-x:auto; border-radius: var(--radius); border: 1px solid var(--border);">
+      <table>
+        <thead>
+          <tr>
+            <th>機能・特徴</th>
+            <th style="color:var(--claude-color)">🟠 Claude Code</th>
+            <th style="color:var(--codex-color)">🟢 OpenAI Codex</th>
+            <th style="color:var(--antigravity-color)">🔵 Antigravity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>マルチエージェント</td>
+            <td><span class="check">✓</span> 実験的</td>
+            <td><span class="check">✓</span> CSV展開</td>
+            <td><span class="check">✓</span> Mission Control</td>
+          </tr>
+          <tr>
+            <td>永続メモリ</td>
+            <td><span class="check">✓</span> 自動記録</td>
+            <td><span class="partial">△</span> セッション内</td>
+            <td><span class="partial">△</span> アーティファクト</td>
+          </tr>
+          <tr>
+            <td>音声入力</td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="check">✓</span> プッシュトーク</td>
+            <td><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>GUI / ビジュアル</td>
+            <td><span class="partial">△</span> Cowork（限定）</td>
+            <td><span class="partial">△</span> テーマ対応TUI</td>
+            <td><span class="check">✓</span> エージェントマネージャー</td>
+          </tr>
+          <tr>
+            <td>コンテキスト長</td>
+            <td>200K〜1M（β）</td>
+            <td>非公開</td>
+            <td>通常〜2M（近日）</td>
+          </tr>
+          <tr>
+            <td>Windows対応</td>
+            <td><span class="check">✓</span> winget対応</td>
+            <td><span class="check">✓</span> ネイティブ</td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>マルチモデル対応</td>
+            <td><span class="cross">✗</span> Claude専用</td>
+            <td><span class="cross">✗</span> OpenAI専用</td>
+            <td><span class="check">✓</span> 3モデル対応</td>
+          </tr>
+          <tr>
+            <td>ブラウザ統合</td>
+            <td><span class="partial">△</span></td>
+            <td><span class="partial">△</span></td>
+            <td><span class="check">✓</span> ネイティブ統合</td>
+          </tr>
+          <tr>
+            <td>定期実行</td>
+            <td><span class="check">✓</span> /loop & Cron</td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>セキュリティ審査</td>
+            <td><span class="check">✓</span> Code Security</td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>無料プラン</td>
+            <td><span class="partial">△</span> 制限あり</td>
+            <td><span class="partial">△</span> 制限あり</td>
+            <td><span class="check">✓</span> 個人向け無料</td>
+          </tr>
+          <tr>
+            <td>MCP対応</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="partial">△</span></td>
+            <td><span class="check">✓</span> エコシステム有</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>⚠️ 本サイトは第三者によるまとめサイトです。各社の公式サイトではありません。</p>
+  <p style="margin-top:6px">情報は2026年3月時点のウェブ検索に基づくものであり、正確性・完全性を保証するものではありません。機能の有無・詳細は各サービスの公式ドキュメントでご確認ください。</p>
+  <div class="sources">
+    <a href="https://code.claude.com/docs/en/changelog" target="_blank">Claude Code Changelog</a>
+    <a href="https://github.com/anthropics/claude-code/releases" target="_blank">Claude Code Releases</a>
+    <a href="https://openai.com/index/introducing-gpt-5-3-codex/" target="_blank">GPT-5.3-Codex 発表</a>
+    <a href="https://openai.com/index/introducing-gpt-5-3-codex-spark/" target="_blank">GPT-5.3-Codex-Spark 発表</a>
+    <a href="https://developers.googleblog.com/build-with-google-antigravity-our-new-agentic-development-platform/" target="_blank">Google Antigravity 公式ブログ</a>
+    <a href="https://antigravityide.org/" target="_blank">Google Antigravity IDE</a>
+  </div>
+</footer>
+
+</body>
+</html>
